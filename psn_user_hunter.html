@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<title>PSN USER HUNTER</title>
+<style>
+:root{color-scheme:dark;--bg:#090b10;--panel:#121722;--line:#263142;--red:#ff344d;--muted:#9aa6b8;--green:#4de0a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#3a101b 0,transparent 45%),var(--bg);color:#f4f6fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:620px;margin:auto;padding:28px 17px 44px}
+header{text-align:center;padding:15px 0 22px} .mark{display:inline-block;border:1px solid #71303c;color:#ff6478;border-radius:999px;padding:6px 12px;font-size:11px;letter-spacing:2px}
+h1{font-size:29px;letter-spacing:1px;margin:13px 0 6px}h1 span{color:var(--red)}.sub{color:var(--muted);font-size:13px}
+.panel{background:linear-gradient(145deg,#151c29,#10151e);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 12px 30px #0005}
+label{display:block;color:#c5cede;font-size:13px;margin-bottom:9px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+select,input{background:#0a0e15;border:1px solid #303b4d;color:white;border-radius:11px;padding:13px;font-size:15px;min-width:0}
+select{flex:1}input{width:100%}
+button{border:0;border-radius:11px;padding:13px 15px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:var(--red);color:white;flex:1;box-shadow:0 5px 18px #ff344d35}
+.secondary{background:#222c3b;color:#e9eef7;border:1px solid #344155}
+.small{padding:9px 11px;font-size:12px}
+.results-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.count{color:var(--muted);font-size:12px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0b1018;border:1px solid #263142;border-radius:12px;padding:11px 10px;margin:8px 0;direction:ltr}
+.username{font-weight:750;letter-spacing:1px;font-size:16px;overflow-wrap:anywhere}
+.actions{display:flex;gap:6px;flex-shrink:0}
+.actions button{padding:8px 9px;font-size:12px}
+.star{color:#ffcf5a}
+.note{font-size:12px;line-height:1.7;color:var(--muted)}
+.status{font-size:12px;color:#ffcf5a;margin-top:10px;line-height:1.6}
+.empty{color:var(--muted);text-align:center;padding:18px;font-size:13px}
+footer{text-align:center;color:#667386;font-size:11px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="mark">PLAYSTATION NETWORK TOOL</div><h1>PSN USER <span>HUNTER</span></h1><div class="sub">مولّد يوزرات سريع — صمّم، انسخ، واحفظ</div></header>
+<section class="panel">
+<label for="length">طول اليوزر</label>
+<div class="row">
+<select id="length"><option value="3">ثلاثي</option><option value="4" selected>رباعي</option><option value="5">خماسي</option><option value="6">سداسي</option><option value="sh4">شبه رباعي (مثل hd_hd)</option></select>
+<select id="style"><option value="mix">حروف وأرقام</option><option value="letters">حروف فقط</option><option value="digits">أرقام فقط</option></select>
+</div>
+<div style="height:13px"></div>
+<label for="amount">عدد اليوزرات</label>
+<div class="row"><select id="amount"><option>10</option><option selected>25</option><option>50</option><option>100</option></select><button class="primary" id="generate">اصطد يوزرات</button></div>
+<div class="status">ملاحظة: هذه الأداة تولّد اقتراحات فقط، ولا تفحص توفرها على خوادم PlayStation.</div>
+</section>
+<section class="panel">
+<div class="results-head"><strong>النتائج</strong><span class="count" id="count">0 يوزر</span></div>
+<div id="results"><div class="empty">اضغط «اصطد يوزرات» للبدء</div></div>
+</section>
+<section class="panel">
+<div class="results-head"><strong>⭐ المفضلة</strong><button class="secondary small" id="clear">مسح الكل</button></div>
+<div id="favorites"><div class="empty">ما حفظت أي يوزر للحين</div></div>
+</section>
+<footer>PSN USER HUNTER · أداة مستقلة غير تابعة لـ Sony</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const chars='abcdefghijklmnopqrstuvwxyz', nums='0123456789';
+let favorites=[];
+function makeName(n,style){
+ let pool=style==='letters'?chars:style==='digits'?nums:chars+nums, out='';
+ for(let i=0;i<n;i++) out+=pool[Math.floor(Math.random()*pool.length)];
+ return out;
+}
+function item(name,isFav=false){
+ const wrap=document.createElement('div');wrap.className='item';
+ const txt=document.createElement('span');txt.className='username';txt.textContent=name;
+ const actions=document.createElement('div');actions.className='actions';
+ const copy=document.createElement('button');copy.className='secondary';copy.textContent='نسخ';
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(name);copy.textContent='تم ✓';setTimeout(()=>copy.textContent='نسخ',1000)}catch(e){copy.textContent='انسخه يدويًا'}};
+ const save=document.createElement('button');save.className='secondary star';save.textContent=isFav?'★':'☆';
+ save.onclick=()=>{if(favorites.includes(name))favorites=favorites.filter(x=>x!==name);else favorites.push(name);renderFav();save.textContent=favorites.includes(name)?'★':'☆'};
+ actions.append(copy,save);wrap.append(txt,actions);return wrap;
+}
+function renderFav(){const box=$('favorites');box.replaceChildren();if(!favorites.length){box.innerHTML='<div class="empty">ما حفظت أي يوزر للحين</div>';return}favorites.forEach(n=>box.append(item(n,true)))}
+$('generate').onclick=()=>{
+ const length=$('length').value, n=length==='sh4'?4:+length, amount=+$('amount').value, style=$('style').value, names=new Set();
+ while(names.size<amount){let name;if(length==='sh4'){const pool=style==='letters'?chars:style==='digits'?nums:chars+nums;name=makeName(2,style)+'_'+makeName(2,style);}else{name=makeName(n,style);}names.add(name);}
+ const box=$('results');box.replaceChildren();[...names].forEach(x=>box.append(item(x)));
+ $('count').textContent=names.size+' يوزر';
+};
+$('clear').onclick=()=>{favorites=[];renderFav()};
+</script>
+</body></html>
